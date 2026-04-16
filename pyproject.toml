@@ -1,0 +1,52 @@
+# BharatEF Python Package Setup
+# pip install bharatef
+
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "bharatef"
+version = "1.0.0"
+description = "India's open Scope 3 emission factor engine — BharatEF"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "BharatEF Core Team", email = "api@bharatef.in"},
+]
+keywords = [
+    "emissions", "ghg", "scope3", "brsr", "india", "esg",
+    "emission-factors", "carbon", "climate", "sustainability"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+requires-python = ">=3.9"
+dependencies = []  # Zero required dependencies — pure Python stdlib
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100", "uvicorn[standard]>=0.20"]
+db = ["psycopg2-binary>=2.9"]
+data = ["pandas>=2.0", "pyarrow>=12.0"]
+dev = ["pytest>=7.0", "httpx>=0.24", "ruff>=0.1"]
+all = ["bharatef[api,db,data,dev]"]
+
+[project.urls]
+Homepage = "https://bharatef.in"
+Documentation = "https://docs.bharatef.in"
+Repository = "https://github.com/bharatef/bharatef-core"
+Issues = "https://github.com/bharatef/bharatef-core/issues"
+
+[project.scripts]
+bharatef-export = "bharatef.export:main"
+bharatef-serve = "bharatef.api_server:main"
